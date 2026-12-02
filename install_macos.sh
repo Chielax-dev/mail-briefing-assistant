@@ -16,7 +16,9 @@ SOURCE_DIR="$(cd "$(dirname "$BASH_SOURCE")" && pwd)"
 INSTALL_DIR="$HOME/Library/Application Support/MailAssistant"
 APP_BUNDLE="$HOME/Applications/Mail Assistant.app"
 AGENT_DIR="$HOME/Library/LaunchAgents"
-AGENT_PATH="$AGENT_DIR/com.zishengliu.mailassistant.plist"
+AGENT_PATH="$AGENT_DIR/com.chielax-dev.mailassistant.plist"
+# Installs made before the GitHub account was renamed used this label; remove it so the app does not start twice.
+OLD_AGENT_PATH="$AGENT_DIR/com.zishengliu.mailassistant.plist"
 
 mkdir -p "$INSTALL_DIR" "$HOME/Applications" "$APP_BUNDLE/Contents/MacOS" "$AGENT_DIR"
 cp -f "$SOURCE_DIR/mail_briefing.py" "$INSTALL_DIR/mail_briefing.py"
@@ -53,7 +55,7 @@ info = {
     "CFBundleName": display_name,
     "CFBundleDisplayName": display_name,
     "CFBundleExecutable": "MailAssistant",
-    "CFBundleIdentifier": "com.zishengliu.mailassistant",
+    "CFBundleIdentifier": "com.chielax-dev.mailassistant",
     "CFBundlePackageType": "APPL",
     "CFBundleVersion": "1.0",
     "CFBundleShortVersionString": "1.0",
@@ -64,7 +66,7 @@ with open(os.path.join(contents, "Info.plist"), "wb") as f:
     plistlib.dump(info, f)
 
 agent = {
-    "Label": "com.zishengliu.mailassistant",
+    "Label": "com.chielax-dev.mailassistant",
     "ProgramArguments": ["/usr/bin/open", "-a", app_bundle],
     "RunAtLoad": True,
     "KeepAlive": False,
@@ -74,6 +76,10 @@ with open(agent_path, "wb") as f:
     plistlib.dump(agent, f)
 PY
 
+if [ -f "$OLD_AGENT_PATH" ]; then
+  launchctl bootout "gui/$(id -u)" "$OLD_AGENT_PATH" >/dev/null 2>&1 || true
+  rm -f "$OLD_AGENT_PATH"
+fi
 launchctl bootout "gui/$(id -u)" "$AGENT_PATH" >/dev/null 2>&1 || true
 launchctl bootstrap "gui/$(id -u)" "$AGENT_PATH" >/dev/null 2>&1 || echo "Login auto-start could not be registered. You can still open Mail Assistant from Applications."
 open "$APP_BUNDLE"

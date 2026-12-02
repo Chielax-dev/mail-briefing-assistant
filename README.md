@@ -97,7 +97,7 @@ macOS 用户请参阅下方的 [macOS 安装](#macos-安装macos-12-或更新版
 
 1. 如果正在运行旧版邮件助手，请先退出悬浮窗口，避免旧实例继续占用运行锁。
 2. 首次安装时，安装 Python 3.11 或更新版本，并启用 **Add Python to PATH**；如果只是升级且 Python 已可用，不需要重复安装。
-3. 打开本仓库：<https://github.com/zishengliu/mail-briefing-assistant>，点击 **Code → Download ZIP**，解压。
+3. 打开本仓库：<https://github.com/Chielax-dev/mail-briefing-assistant>，点击 **Code → Download ZIP**，解压。
 4. 进入解压后的项目文件夹，在文件资源管理器顶部地址栏输入 `powershell` 并回车。
 5. 在 PowerShell 中逐条运行以下命令：
 
@@ -192,7 +192,7 @@ macOS 的数据目录位于 `~/Library/Application Support/MailAssistant`，凭�
 
 **macOS 应用无法打开**
 - 确认安装了包含 Tkinter 的 Python；运行 `python3 -c 'import tkinter'` 检查。
-- 在项目目录重新运行 `bash install_macos.sh`，然后从 `~/Applications` 打开应用。登录自动启动配置文件位于 `~/Library/LaunchAgents/com.zishengliu.mailassistant.plist`。
+- 在项目目录重新运行 `bash install_macos.sh`，然后从 `~/Applications` 打开应用。登录自动启动配置文件位于 `~/Library/LaunchAgents/com.chielax-dev.mailassistant.plist`。
 
 ## 开发与项目文件
 
